@@ -1,216 +1,785 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Для Дианы 💌</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: Georgia, 'Times New Roman', serif;
-    background: linear-gradient(160deg, #1a1a2e 0%, #2d2b55 50%, #4a3f6b 100%);
-    color: #f5eee9;
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-  .snow {
-    position: fixed;
-    top: -10px;
-    color: rgba(255,255,255,0.85);
-    font-size: 18px;
-    user-select: none;
-    pointer-events: none;
-    z-index: 0;
-    animation: fall linear infinite;
-  }
-  @keyframes fall {
-    to { transform: translateY(110vh) rotate(360deg); }
-  }
-  .container {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 60px 28px 80px;
-    position: relative;
-    z-index: 1;
-  }
-  .card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 24px;
-    padding: 44px 36px;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 18px 50px rgba(0,0,0,0.35);
-  }
-  h1 {
-    text-align: center;
-    font-size: 34px;
-    margin-bottom: 6px;
-    color: #ffd9e8;
-  }
-  .greeting {
-    text-align: center;
-    font-size: 20px;
-    color: #ffe9a8;
-    margin-bottom: 28px;
-  }
-  p { line-height: 1.75; font-size: 18px; margin-bottom: 16px; }
-  .heart { text-align: center; font-size: 40px; margin: 26px 0 10px; }
-  .hint {
-    text-align: center;
-    color: #cfc3d9;
-    font-style: italic;
-    margin: 30px 0 0;
-  }
-  .btn-wrap { text-align: center; margin-top: 34px; }
-  .btn {
-    background: linear-gradient(135deg, #ff7eb3, #c86dd7);
-    color: #fff;
-    border: none;
-    border-radius: 40px;
-    padding: 16px 34px;
-    font-size: 18px;
-    font-family: inherit;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(200,109,215,0.45);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(200,109,215,0.6); }
-  .secret {
-    display: none;
-    margin-top: 36px;
-    padding: 30px 28px;
-    background: rgba(255,126,179,0.12);
-    border: 1px solid rgba(255,126,179,0.35);
-    border-radius: 20px;
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
-  }
-  .secret.show { opacity: 1; transform: translateY(0); }
-  .pass-box {
-    display: none;
-    margin-top: 28px;
-    text-align: center;
-  }
-  .pass-box.show { display: block; }
-  .pass-box label { display: block; margin-bottom: 12px; color: #ffd9e8; font-size: 17px; }
-  .pass-box input {
-    font-family: inherit;
-    font-size: 18px;
-    padding: 12px 18px;
-    border-radius: 30px;
-    border: 1px solid rgba(255,255,255,0.35);
-    background: rgba(255,255,255,0.1);
-    color: #fff;
-    outline: none;
-    width: 200px;
-    text-align: center;
-  }
-  .pass-box input::placeholder { color: rgba(255,255,255,0.5); }
-  .pass-btn {
-    margin-top: 14px;
-    background: linear-gradient(135deg, #ffd9e8, #ff7eb3);
-    color: #4a2a4d;
-    border: none;
-    border-radius: 30px;
-    padding: 11px 30px;
-    font-size: 16px;
-    font-family: inherit;
-    cursor: pointer;
-  }
-  .error {
-    color: #ffb3c1;
-    font-size: 15px;
-    margin-top: 10px;
-    display: none;
-  }
-  footer {
-    text-align: center;
-    margin-top: 48px;
-    color: #cfc3d9;
-    font-size: 15px;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мои книги — писательская платформа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1a120e;
+      --parchment: #f1e6d0;
+      --gold: #c9a55c;
+      --gold-2: #a88545;
+      --text: #f1e6d0;
+      --muted: #b8a68a;
+      --card: rgba(36, 26, 20, 0.8);
+      --border: rgba(201, 165, 92, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(201,165,92,0.12), transparent 40%),
+                  radial-gradient(circle at 80% 90%, rgba(168,133,69,0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: 'Literata', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--parchment);
+      text-decoration: none;
+    }
+    .brand span { color: var(--gold); }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .nav button:hover, .nav button.active {
+      color: var(--bg);
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Часы в углу */
+    .corner-clock {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 1000;
+      background: rgba(26, 18, 14, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: 'Literata', serif;
+      font-size: 16px;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 14px rgba(201,165,92,0.25);
+    }
+
+    /* Заставка */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: radial-gradient(circle at 50% 30%, #2a1e14, #0d0805);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease;
+      opacity: 1;
+    }
+    .splash.hide { opacity: 0; pointer-events: none; }
+    .splash-inner {
+      text-align: center;
+      animation: splashFadeIn 1.2s ease;
+    }
+    @keyframes splashFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .splash-title {
+      font-family: 'Literata', serif;
+      font-size: clamp(28px, 6vw, 48px);
+      color: var(--parchment);
+      margin-bottom: 10px;
+    }
+    .splash-title span { color: var(--gold); }
+    .splash-sub {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    main { padding: 40px 0 60px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    h1, h2, h3 {
+      font-family: 'Literata', serif;
+      font-weight: 700;
+      color: var(--parchment);
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 42px); }
+    h2 { font-size: 26px; }
+    h3 { font-size: 20px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #1a120e;
+      box-shadow: 0 0 20px rgba(201,165,92,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover { background: rgba(201,165,92,0.12); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: 0.2s;
+    }
+    .card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .card h3 { color: var(--gold); margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 14px; line-height: 1.5; flex: 1; }
+    .card .meta { font-size: 12px; color: var(--muted); }
+
+    .editor-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .editor-wrap input, .editor-wrap textarea {
+      width: 100%;
+      background: rgba(10, 7, 5, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .editor-wrap textarea {
+      min-height: 280px;
+      resize: vertical;
+      font-family: 'Literata', serif;
+      line-height: 1.7;
+    }
+    .editor-wrap input:focus, .editor-wrap textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,165,92,0.15);
+    }
+
+    .reader {
+      background: var(--parchment);
+      color: #2a1e14;
+      border-radius: 18px;
+      padding: 30px;
+      min-height: 300px;
+      font-family: 'Literata', serif;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+    .reader h2 { color: #2a1e14; }
+    .reader p { margin-bottom: 14px; }
+    .reader .chapter-nav {
+      display: flex; gap: 10px; justify-content: space-between;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .reader .chapter-nav button {
+      background: #2a1e14;
+      color: var(--parchment);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .reader .chapter-nav button:disabled { opacity: 0.4; cursor: default; }
+
+    .empty-note { color: var(--muted); font-style: italic; padding: 20px 0; }
+
+    .upload-box {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 20px;
+    }
+    .upload-box input[type="file"] { color: var(--muted); }
+
+    .timer-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .timer-box b { color: var(--gold); }
+
+    .bookmarks-box {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .bookmarks-box h3 {
+      font-family: 'Literata', serif;
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .bookmark-item {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 6px 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .bookmark-item button {
+      background: none; border: none; color: var(--gold); cursor: pointer; font-size: 13px;
+    }
+
+    .progress-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(201,165,92,0.2);
+      color: var(--gold);
+      margin-left: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-contacts { display: flex; gap: 14px; flex-wrap: wrap; }
+    .footer-contacts a { color: var(--gold); text-decoration: none; }
+    .footer-contacts a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
-<div class="container">
-  <div class="card">
-    <h1>Диана, привет! 💌</h1>
-    <div class="greeting">Поздравляю с наступающим!</div>
 
-    <p>Желаю тебе, чтобы Новый год принёс тебе столько тепла, сколько ты даришь людям. Чтобы каждый день находились причины улыбаться, а рядом всегда были те, кто ценит тебя по-настоящему. Пусть сбудутся самые сокровенные мечты, а всё, что тревожит, растает, как снег на ладонях.</p>
+<!-- Часы -->
+<div class="corner-clock" id="cornerClock">--:--:--</div>
 
-    <p>Ты самая лучшая подруга. Я хоть и люблю тебя... ой, не важно <em>▪︎\__/▪︎</em></p>
-
-    <p>Ты можешь развеселить, с тобой интересно разговаривать часами, гулять с тобой.</p>
-
-    <p>Я на тебя никогда не обижаюсь.</p>
-
-    <p>И пусть этот год будет таким же тёплым и искренним, как твой смех.</p>
-
-    <p>И желаю тебе счастливого нового года! ♡</p>
-
-    <div class="heart">💖</div>
-
-    <div class="btn-wrap">
-      <button class="btn" onclick="askPassword()">Открыть секретное послание ✨</button>
-    </div>
-
-    <div class="pass-box" id="passBox">
-      <label for="pass">Введите пароль:</label>
-      <input type="password" id="pass" placeholder="••••••••" onkeydown="if(event.key==='Enter') checkPassword()">
-      <br>
-      <button class="pass-btn" onclick="checkPassword()">Открыть ♡</button>
-      <div class="error" id="error">Не то... попробуй ещё раз 🙈</div>
-    </div>
-
-    <div class="secret" id="secret">
-      <p>Диан... ты очень мне нравишься, честно при честно, и я хотел бы быть вместе с тобой. Но если ты не хочешь или не готова — я пойму, ты только скажи. А ещё я хотел бы вернуть те самые моменты, самые счастливые моменты. Ты для меня больше чем подруга, хоть и может показаться, что не так. И я очень ценю тебя ♡</p>
-    </div>
-
-    <p class="hint">листай вниз ↓</p>
+<!-- Заставка -->
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <div class="splash-title" id="splashGreeting">…</div>
+    <div class="splash-sub">Мои книги</div>
   </div>
+</div>
 
-  <footer>С наступающим 🎄</footer>
+<div class="container">
+  <header>
+    <a href="#" class="brand">Мои <span>книги</span></a>
+    <div class="nav">
+      <button data-tab="mybooks" class="active" onclick="switchTab('mybooks')">Мои книги</button>
+      <button data-tab="write" onclick="switchTab('write')">Написать</button>
+      <button data-tab="read" onclick="switchTab('read')">Читать</button>
+      <button data-tab="library" onclick="switchTab('library')">Библиотека</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section active" id="section-mybooks">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+        <div>
+          <h1>Мои книги</h1>
+          <p style="color:var(--muted);font-size:14px;">Книги, которые ты пишешь</p>
+        </div>
+        <button class="btn btn-primary" onclick="createBook()">+ Новая книга</button>
+      </div>
+      <div class="grid" id="booksGrid"></div>
+    </section>
+
+    <section class="section" id="section-write">
+      <h1>Написать главу</h1>
+      <div class="editor-wrap">
+        <input type="text" id="chapterTitle" placeholder="Название главы" />
+        <input type="text" id="bookTitle" placeholder="Название книги" />
+        <textarea id="chapterText" placeholder="Текст главы..."></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="saveChapter()">Сохранить главу</button>
+          <button class="btn btn-outline" onclick="clearEditor()">Очистить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section-read">
+      <h1>Читать</h1>
+      <div class="timer-box">
+        <div>Время за сессию: <b id="sessionTimer">0 сек</b></div>
+        <div>Всего прочитано: <b id="totalTimer">0 сек</b></div>
+        <button class="btn btn-outline" style="padding:6px 10px;font-size:12px;" onclick="resetTotalTime()">Сбросить общее</button>
+      </div>
+      <div class="grid" id="readGrid"></div>
+      <div id="readerArea" style="margin-top:20px;"></div>
+      <div class="bookmarks-box" id="bookmarksBox" style="display:none;">
+        <h3>Закладки</h3>
+        <div id="bookmarksList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-library">
+      <h1>Библиотека</h1>
+      <p style="color:var(--muted);font-size:14px;">Загружай свои книги (TXT, JSON, FB2) и читай здесь</p>
+      <div class="upload-box">
+        <input type="file" id="uploadBook" accept=".txt,.json,.fb2" />
+        <button class="btn btn-primary" onclick="uploadBook()">Загрузить книгу</button>
+      </div>
+      <div class="grid" id="libraryGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <div>
+        © <span id="year"></span> Мои книги<br>
+        Сделано в <a href="https://atom1kstudio.github.io/atom1ks-site/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;">ATOM1KS STUDIO</a>
+      </div>
+      <div class="footer-contacts">
+        <a href="mailto:Atomiksstudio@gmail.com">Atomiksstudio@gmail.com</a>
+        <a href="tel:+79957730213">+7 (995) 773-02-13</a>
+      </div>
+    </div>
+  </footer>
 </div>
 
 <script>
-  // падающий снег
-  const flakes = ['❄', '❅', '❆', '✻'];
-  for (let i = 0; i < 45; i++) {
-    const s = document.createElement('div');
-    s.className = 'snow';
-    s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.fontSize = (10 + Math.random() * 16) + 'px';
-    s.style.opacity = 0.4 + Math.random() * 0.6;
-    s.style.animationDuration = (7 + Math.random() * 12) + 's';
-    s.style.animationDelay = (Math.random() * 10) + 's';
-    document.body.appendChild(s);
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ===== ЧАСЫ ===== */
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('cornerClock').textContent = `${hh}:${mm}:${ss}`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* ===== ЗАСТАВКА ===== */
+  function showSplash() {
+    const h = new Date().getHours();
+    let greeting = 'Доброго времени суток';
+    if (h >= 5 && h < 12) greeting = 'Доброе утро';
+    else if (h >= 12 && h < 17) greeting = 'Добрый день';
+    else if (h >= 17 && h < 22) greeting = 'Добрый вечер';
+    else greeting = 'Здравствуй, ночная сова';
+
+    document.getElementById('splashGreeting').textContent = greeting;
+
+    setTimeout(() => {
+      document.getElementById('splash').classList.add('hide');
+    }, 2000);
+  }
+  showSplash();
+
+  /* ===== ДАННЫЕ ===== */
+  const BOOKS_KEY = 'mybooks_books_v1';
+  const LIBRARY_KEY = 'mybooks_library_v1';
+  const TOTAL_TIME_KEY = 'mybooks_total_time_v1';
+  const PROGRESS_KEY = 'mybooks_progress_v1';
+  const BOOKMARKS_KEY = 'mybooks_bookmarks_v1';
+
+  function loadBooks() { try { return JSON.parse(localStorage.getItem(BOOKS_KEY) || '[]'); } catch { return []; } }
+  function saveBooks(list) { localStorage.setItem(BOOKS_KEY, JSON.stringify(list)); }
+  function loadLibrary() { try { return JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]'); } catch { return []; } }
+  function saveLibrary(list) { localStorage.setItem(LIBRARY_KEY, JSON.stringify(list)); }
+  function loadProgress() { try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}'); } catch { return {}; } }
+  function saveProgress(obj) { localStorage.setItem(PROGRESS_KEY, JSON.stringify(obj)); }
+  function loadBookmarks() { try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '{}'); } catch { return {}; } }
+  function saveBookmarks(obj) { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(obj)); }
+
+  /* ===== НАВИГАЦИЯ ===== */
+  function switchTab(tab) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-' + tab).classList.add('active');
+    document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    if (tab === 'mybooks') renderBooks();
+    if (tab === 'read') { renderRead(); startTimer(); } else { stopTimer(); }
+    if (tab === 'library') renderLibrary();
   }
 
-  function askPassword() {
-    document.getElementById('passBox').classList.add('show');
-    document.getElementById('pass').focus();
-    document.getElementById('passBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  /* ===== МОИ КНИГИ ===== */
+  function createBook() {
+    const title = prompt('Название книги:');
+    if (!title) return;
+    const books = loadBooks();
+    books.push({ id: Date.now(), title, chapters: [] });
+    saveBooks(books);
+    renderBooks();
   }
 
-  function checkPassword() {
-    const val = document.getElementById('pass').value.trim();
-    if (val === '2026-2027') {
-      document.getElementById('error').style.display = 'none';
-      const box = document.getElementById('passBox');
-      box.classList.remove('show');
-      const secret = document.getElementById('secret');
-      secret.style.display = 'block';
-      requestAnimationFrame(() => secret.classList.add('show'));
-      setTimeout(() => secret.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
-    } else {
-      document.getElementById('error').style.display = 'block';
+  function renderBooks() {
+    const grid = document.getElementById('booksGrid');
+    const books = loadBooks();
+    if (books.length === 0) {
+      grid.innerHTML = '<div class="empty-note">Пока нет книг. Нажми «Новая книга».</div>';
+      return;
+    }
+    const progress = loadProgress();
+    grid.innerHTML = books.map(b => {
+      const read = progress[b.title] || [];
+      const percent = b.chapters.length ? Math.round(read.length / b.chapters.length * 100) : 0;
+      return `
+      <div class="card">
+        <h3>${b.title}</h3>
+        <div class="meta">Глав: ${b.chapters.length} · Прочитано: ${percent}%</div>
+        <button class="btn btn-outline" onclick="openBookForWrite('${b.title.replace(/'/g, "\\'")}')">Писать</button>
+        <button class="btn btn-outline" onclick="openBookForRead('${b.title.replace(/'/g, "\\'")}')">Читать</button>
+        <button class="btn btn-primary" onclick="downloadBook('${b.title.replace(/'/g, "\\'")}')">Скачать TXT</button>
+      </div>
+      `;
+    }).join('');
+  }
+
+  function openBookForWrite(title) {
+    document.getElementById('bookTitle').value = title;
+    switchTab('write');
+  }
+
+  function saveChapter() {
+    const bookTitle = document.getElementById('bookTitle').value.trim();
+    const chapterTitle = document.getElementById('chapterTitle').value.trim();
+    const text = document.getElementById('chapterText').value.trim();
+    if (!bookTitle || !chapterTitle || !text) { alert('Заполни книгу, главу и текст'); return; }
+    const books = loadBooks();
+    let book = books.find(b => b.title === bookTitle);
+    if (!book) {
+      book = { id: Date.now(), title: bookTitle, chapters: [] };
+      books.push(book);
+    }
+    book.chapters.push({ title: chapterTitle, text });
+    saveBooks(books);
+    alert('Глава сохранена!');
+    clearEditor();
+  }
+
+  function clearEditor() {
+    document.getElementById('chapterTitle').value = '';
+    document.getElementById('chapterText').value = '';
+  }
+
+  function downloadBook(title) {
+    const books = loadBooks();
+    const book = books.find(b => b.title === title);
+    if (!book) return;
+    let content = `${book.title}\n\n`;
+    book.chapters.forEach((ch, i) => {
+      content += `Глава ${i + 1}. ${ch.title}\n\n${ch.text}\n\n`;
+    });
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${book.title}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /* ===== ЧТАТЬ ===== */
+  function renderRead() {
+    const grid = document.getElementById('readGrid');
+    const all = [...loadBooks(), ...loadLibrary()];
+    if (all.length === 0) {
+      grid.innerHTML = '<div class="empty-note">Пока нет книг для чтения.</div>';
+      return;
+    }
+    const progress = loadProgress();
+    grid.innerHTML = all.map(b => {
+      const read = progress[b.title] || [];
+      const percent = b.chapters.length ? Math.round(read.length / b.chapters.length * 100) : 0;
+      return `
+      <div class="card">
+        <h3>${b.title}</h3>
+        <div class="meta">Глав: ${b.chapters.length} · Прочитано: ${percent}%</div>
+        <button class="btn btn-primary" onclick="openBookForRead('${b.title.replace(/'/g, "\\'")}')">Читать</button>
+      </div>
+      `;
+    }).join('');
+  }
+
+  let currentReaderBook = null;
+  let currentReaderChapter = 0;
+
+  function openBookForRead(title) {
+    currentReaderBook = title;
+    currentReaderChapter = 0;
+    renderReader();
+    renderBookmarks();
+  }
+
+  function renderReader() {
+    const area = document.getElementById('readerArea');
+    const all = [...loadBooks(), ...loadLibrary()];
+    const book = all.find(b => b.title === currentReaderBook);
+    if (!book || book.chapters.length === 0) {
+      area.innerHTML = '<div class="empty-note">В книге пока нет глав.</div>';
+      return;
+    }
+
+    // Отмечаем главу как прочитанную
+    const progress = loadProgress();
+    if (!progress[currentReaderBook]) progress[currentReaderBook] = [];
+    if (!progress[currentReaderBook].includes(currentReaderChapter)) {
+      progress[currentReaderBook].push(currentReaderChapter);
+      saveProgress(progress);
+    }
+
+    const ch = book.chapters[currentReaderChapter];
+    area.innerHTML = `
+      <div class="reader">
+        <h2>${ch.title}</h2>
+        <p>${ch.text.replace(/\n/g, '</p><p>')}</p>
+        <div class="chapter-nav">
+          <button onclick="prevChapter()" ${currentReaderChapter === 0 ? 'disabled' : ''}>← Назад</button>
+          <span style="align-self:center;color:#2a1e14;">Глава ${currentReaderChapter + 1} из ${book.chapters.length}</span>
+          <button onclick="nextChapter()" ${currentReaderChapter === book.chapters.length - 1 ? 'disabled' : ''}>Вперёд →</button>
+        </div>
+        <div style="margin-top:14px;text-align:center;">
+          <button onclick="addBookmark()" style="background:#2a1e14;color:var(--parchment);border:none;padding:10px 16px;border-radius:10px;cursor:pointer;">🔖 Добавить закладку</button>
+        </div>
+      </div>
+    `;
+    renderBookmarks();
+  }
+
+  function prevChapter() {
+    if (currentReaderChapter > 0) { currentReaderChapter--; renderReader(); }
+  }
+  function nextChapter() {
+    const all = [...loadBooks(), ...loadLibrary()];
+    const book = all.find(b => b.title === currentReaderBook);
+    if (book && currentReaderChapter < book.chapters.length - 1) { currentReaderChapter++; renderReader(); }
+  }
+
+  /* ===== ЗАКЛАДКИ ===== */
+  function addBookmark() {
+    if (!currentReaderBook) return;
+    const marks = loadBookmarks();
+    if (!marks[currentReaderBook]) marks[currentReaderBook] = [];
+    marks[currentReaderBook].push({ chapter: currentReaderChapter, date: new Date().toLocaleString() });
+    saveBookmarks(marks);
+    renderBookmarks();
+  }
+
+  function renderBookmarks() {
+    const box = document.getElementById('bookmarksBox');
+    const list = document.getElementById('bookmarksList');
+    if (!currentReaderBook) { box.style.display = 'none'; return; }
+    const marks = loadBookmarks();
+    const bookMarks = marks[currentReaderBook] || [];
+    if (bookMarks.length === 0) {
+      box.style.display = 'none';
+      return;
+    }
+    box.style.display = 'block';
+    const all = [...loadBooks(), ...loadLibrary()];
+    const book = all.find(b => b.title === currentReaderBook);
+
+    list.innerHTML = bookMarks.map((m, i) => `
+      <div class="bookmark-item">
+        <span>${book && book.chapters[m.chapter] ? book.chapters[m.chapter].title : 'Глава ' + (m.chapter + 1)} · ${m.date}</span>
+        <button onclick="goToBookmark(${i})">Перейти</button>
+        <button onclick="removeBookmark(${i})" style="color:var(--red);">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function goToBookmark(i) {
+    const marks = loadBookmarks();
+    const list = marks[currentReaderBook] || [];
+    if (list[i]) {
+      currentReaderChapter = list[i].chapter;
+      renderReader();
     }
   }
+
+  function removeBookmark(i) {
+    const marks = loadBookmarks();
+    if (!marks[currentReaderBook]) return;
+    marks[currentReaderBook].splice(i, 1);
+    saveBookmarks(marks);
+    renderBookmarks();
+  }
+
+  /* ===== БИБЛИОТЕКА ===== */
+  function uploadBook() {
+    const input = document.getElementById('uploadBook');
+    const file = input.files[0];
+    if (!file) { alert('Выбери файл'); return; }
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      const text = e.target.result;
+      const title = file.name.replace(/\.[^.]+$/, '');
+      let chapters;
+
+      if (file.name.toLowerCase().endsWith('.fb2')) {
+        chapters = parseFb2(text);
+      } else {
+        chapters = parseBookText(text, title);
+      }
+
+      const lib = loadLibrary();
+      lib.push({ id: Date.now(), title, chapters });
+      saveLibrary(lib);
+      input.value = '';
+      renderLibrary();
+    };
+    reader.readAsText(file);
+  }
+
+  function parseBookText(text, title) {
+    const lines = text.split(/\r?\n/);
+    const chapters = [];
+    let current = { title: 'Глава 1', text: '' };
+    let found = false;
+
+    lines.forEach(line => {
+      const m = line.match(/^\s*Глава\s+(\d+)[.:]?\s*(.*)$/i);
+      if (m) {
+        found = true;
+        if (current.text.trim()) chapters.push(current);
+        current = { title: m[2] ? `Глава ${m[1]}. ${m[2]}` : `Глава ${m[1]}`, text: '' };
+      } else {
+        current.text += line + '\n';
+      }
+    });
+    if (current.text.trim()) chapters.push(current);
+    if (!found) return [{ title: 'Глава 1', text: text }];
+    return chapters;
+  }
+
+  function parseFb2(text) {
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(text, 'application/xml');
+    const sections = xml.querySelectorAll('body section');
+    const chapters = [];
+
+    sections.forEach((sec, idx) => {
+      const titleEl = sec.querySelector('title');
+      const title = titleEl ? titleEl.textContent.trim() : `Глава ${idx + 1}`;
+      const paragraphs = Array.from(sec.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean);
+      if (paragraphs.length > 0) {
+        chapters.push({ title, text: paragraphs.join('\n') });
+      }
+    });
+
+    if (chapters.length === 0) {
+      return [{ title: 'Глава 1', text: text.replace(/<[^>]+>/g, '') }];
+    }
+    return chapters;
+  }
+
+  function renderLibrary() {
+    const grid = document.getElementById('libraryGrid');
+    const lib = loadLibrary();
+    if (lib.length === 0) {
+      grid.innerHTML = '<div class="empty-note">Пока нет загруженных книг.</div>';
+      return;
+    }
+    const progress = loadProgress();
+    grid.innerHTML = lib.map((b, i) => {
+      const read = progress[b.title] || [];
+      const percent = b.chapters.length ? Math.round(read.length / b.chapters.length * 100) : 0;
+      return `
+      <div class="card">
+        <h3>${b.title}</h3>
+        <div class="meta">Глав: ${b.chapters.length} · Прочитано: ${percent}%</div>
+        <button class="btn btn-primary" onclick="openBookForRead('${b.title.replace(/'/g, "\\'")}')">Читать</button>
+        <button class="btn btn-outline" onclick="removeFromLibrary(${i})">Удалить</button>
+      </div>
+      `;
+    }).join('');
+  }
+
+  function removeFromLibrary(i) {
+    const lib = loadLibrary();
+    lib.splice(i, 1);
+    saveLibrary(lib);
+    renderLibrary();
+  }
+
+  /* ===== ТАЙМЕР ===== */
+  let timerInterval = null;
+  let sessionSeconds = 0;
+
+  function startTimer() {
+    if (timerInterval) return;
+    document.getElementById('totalTimer').textContent = formatTime(parseInt(localStorage.getItem(TOTAL_TIME_KEY) || '0', 10) || 0);
+    timerInterval = setInterval(() => {
+      sessionSeconds++;
+      document.getElementById('sessionTimer').textContent = formatTime(sessionSeconds);
+      const total = (parseInt(localStorage.getItem(TOTAL_TIME_KEY) || '0', 10) || 0) + 1;
+      localStorage.setItem(TOTAL_TIME_KEY, total);
+      document.getElementById('totalTimer').textContent = formatTime(total);
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  }
+
+  function formatTime(sec) {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    return `${h} ч ${m} мин ${s} сек`;
+  }
+
+  function resetTotalTime() {
+    localStorage.setItem(TOTAL_TIME_KEY, 0);
+    document.getElementById('totalTimer').textContent = formatTime(0);
+  }
+
+  renderBooks();
 </script>
 </body>
 </html>
