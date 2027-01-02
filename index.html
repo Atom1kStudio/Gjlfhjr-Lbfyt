@@ -62,10 +62,7 @@
     }
 
     .corner-clock {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 1000;
+      position: fixed; top: 12px; right: 12px; z-index: 1000;
       background: rgba(26, 18, 14, 0.85);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -206,10 +203,7 @@
       font-size: 17px;
       transition: background 0.3s, color 0.3s;
     }
-    .reader.dark {
-      background: #1f1914;
-      color: #e8dcc4;
-    }
+    .reader.dark { background: #1f1914; color: #e8dcc4; }
     .reader h2 { color: inherit; }
     .reader p { margin-bottom: 14px; }
     .reader .chapter-nav {
@@ -221,9 +215,7 @@
       border: none; padding: 10px 16px; border-radius: 10px;
       cursor: pointer; font-family: inherit; font-size: 14px;
     }
-    .reader.dark .chapter-nav button {
-      background: #e8dcc4; color: #1f1914;
-    }
+    .reader.dark .chapter-nav button { background: #e8dcc4; color: #1f1914; }
     .reader .chapter-nav button:disabled { opacity: 0.4; cursor: default; }
 
     .reader-settings {
@@ -268,10 +260,7 @@
       outline: none;
     }
     .search-box input:focus { border-color: var(--gold); }
-    .search-results {
-      display: flex; flex-direction: column; gap: 6px;
-      margin-top: 10px;
-    }
+    .search-results { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
     .search-result-item {
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.08);
@@ -316,12 +305,7 @@
       border-radius: 14px;
       padding: 14px 16px;
     }
-    .bookmarks-box h3 {
-      font-family: 'Literata', serif;
-      font-size: 18px;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
+    .bookmarks-box h3 { font-family: 'Literata', serif; font-size: 18px; color: var(--gold); margin-bottom: 8px; }
     .bookmark-item {
       display: flex; justify-content: space-between; align-items: center;
       gap: 10px; padding: 6px 10px;
@@ -332,9 +316,29 @@
       color: var(--muted);
       margin-bottom: 6px;
     }
-    .bookmark-item button {
-      background: none; border: none; color: var(--gold); cursor: pointer; font-size: 13px;
+    .bookmark-item button { background: none; border: none; color: var(--gold); cursor: pointer; font-size: 13px; }
+
+    /* ===== ПОЛНОЭКРАННАЯ ЧИТАЛКА ===== */
+    .reader-overlay {
+      position: fixed; inset: 0; z-index: 3000;
+      background: var(--bg);
+      display: none; flex-direction: column;
+      overflow-y: auto;
+      padding: 30px 20px 60px;
     }
+    .reader-overlay.show { display: flex; }
+    .reader-overlay .reader {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+    .reader-overlay .reader-close {
+      position: fixed; top: 14px; right: 16px; z-index: 3001;
+      background: var(--gold); color: #1a120e;
+      border: none; border-radius: 10px;
+      padding: 8px 14px; font-weight: 700; cursor: pointer;
+      font-family: inherit;
+    }
+    .reader-overlay .reader-close:hover { transform: translateY(-2px); }
 
     footer {
       border-top: 1px solid var(--border);
@@ -432,12 +436,6 @@
       <div class="search-results" id="searchResults"></div>
 
       <div class="grid" id="readGrid"></div>
-      <div id="readerArea" style="margin-top:20px;"></div>
-
-      <div class="bookmarks-box" id="bookmarksBox" style="display:none;">
-        <h3>Закладки</h3>
-        <div id="bookmarksList"></div>
-      </div>
     </section>
 
     <section class="section" id="section-library">
@@ -463,6 +461,12 @@
       </div>
     </div>
   </footer>
+</div>
+
+<!-- Полноэкранная читалка -->
+<div class="reader-overlay" id="readerOverlay">
+  <button class="reader-close" onclick="closeReader()">✕ Закрыть</button>
+  <div id="readerOverlayContent"></div>
 </div>
 
 <input type="file" id="coverInput" accept="image/*" style="display:none;" onchange="handleCoverUpload(event)" />
@@ -624,7 +628,6 @@
     document.getElementById('draftStatus').textContent = '';
   }
 
-  /* ===== ЧЕРНОВИК ===== */
   function saveDraft() {
     const draft = {
       bookTitle: document.getElementById('bookTitle').value,
@@ -644,7 +647,6 @@
     } catch {}
   }
 
-  /* ===== СКАЧАТЬ TXT ===== */
   function downloadBook(title) {
     const books = loadBooks();
     const book = books.find(b => b.title === title);
@@ -662,7 +664,6 @@
     URL.revokeObjectURL(url);
   }
 
-  /* ===== СКАЧАТЬ FB2 ===== */
   function escapeXml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
   }
@@ -724,7 +725,14 @@ ${sections}
     currentReaderBook = title;
     currentReaderChapter = 0;
     renderReader();
+    document.getElementById('readerOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
     renderBookmarks();
+  }
+
+  function closeReader() {
+    document.getElementById('readerOverlay').classList.remove('show');
+    document.body.style.overflow = '';
   }
 
   /* ===== НАСТРОЙКИ ЧИТАЛКИ ===== */
@@ -754,7 +762,7 @@ ${sections}
   loadReaderSettings();
 
   function renderReader() {
-    const area = document.getElementById('readerArea');
+    const area = document.getElementById('readerOverlayContent');
     const all = [...loadBooks(), ...loadLibrary()];
     const book = all.find(b => b.title === currentReaderBook);
     if (!book || book.chapters.length === 0) {
@@ -785,16 +793,15 @@ ${sections}
       </div>
     `;
     applyReaderSettings();
-    renderBookmarks();
   }
 
   function prevChapter() {
-    if (currentReaderChapter > 0) { currentReaderChapter--; renderReader(); }
+    if (currentReaderChapter > 0) { currentReaderChapter--; renderReader(); renderBookmarks(); }
   }
   function nextChapter() {
     const all = [...loadBooks(), ...loadLibrary()];
     const book = all.find(b => b.title === currentReaderBook);
-    if (book && currentReaderChapter < book.chapters.length - 1) { currentReaderChapter++; renderReader(); }
+    if (book && currentReaderChapter < book.chapters.length - 1) { currentReaderChapter++; renderReader(); renderBookmarks(); }
   }
 
   /* ===== ПОИСК ===== */
@@ -830,6 +837,8 @@ ${sections}
     currentReaderBook = bookTitle;
     currentReaderChapter = chapterIdx;
     renderReader();
+    document.getElementById('readerOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
   }
 
   /* ===== ЗАКЛАДКИ ===== */
@@ -843,8 +852,15 @@ ${sections}
   }
 
   function renderBookmarks() {
-    const box = document.getElementById('bookmarksBox');
-    const list = document.getElementById('bookmarksList');
+    const overlay = document.getElementById('readerOverlay');
+    let box = document.getElementById('overlayBookmarksBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'overlayBookmarksBox';
+      box.className = 'bookmarks-box';
+      box.style.cssText = 'width:min(900px,100%);margin:16px auto 0;';
+      overlay.appendChild(box);
+    }
     if (!currentReaderBook) { box.style.display = 'none'; return; }
     const marks = loadBookmarks();
     const bookMarks = marks[currentReaderBook] || [];
@@ -853,13 +869,16 @@ ${sections}
     const all = [...loadBooks(), ...loadLibrary()];
     const book = all.find(b => b.title === currentReaderBook);
 
-    list.innerHTML = bookMarks.map((m, i) => `
-      <div class="bookmark-item">
-        <span>${book && book.chapters[m.chapter] ? book.chapters[m.chapter].title : 'Глава ' + (m.chapter + 1)} · ${m.date}</span>
-        <button onclick="goToBookmark(${i})">Перейти</button>
-        <button onclick="removeBookmark(${i})" style="color:var(--red);">✕</button>
-      </div>
-    `).join('');
+    box.innerHTML = `
+      <h3>Закладки</h3>
+      ${bookMarks.map((m, i) => `
+        <div class="bookmark-item">
+          <span>${book && book.chapters[m.chapter] ? book.chapters[m.chapter].title : 'Глава ' + (m.chapter + 1)} · ${m.date}</span>
+          <button onclick="goToBookmark(${i})">Перейти</button>
+          <button onclick="removeBookmark(${i})" style="color:var(--red);">✕</button>
+        </div>
+      `).join('')}
+    `;
   }
 
   function goToBookmark(i) {
